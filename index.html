@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mayday Mowing</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #161616;
+    --neon: #39ff14;
+    --neon-dim: #2bc410;
+    --orange: #ff6a00;
+    --orange-bright: #ff8c00;
+    --white: #f0f0f0;
+    --gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(57,255,20,0.018) 40px,
+      rgba(57,255,20,0.018) 41px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(57,255,20,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.5rem;
+    color: var(--neon);
+    text-shadow: 0 0 18px rgba(57,255,20,0.6);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray);
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--black) !important;
+    padding: 8px 20px;
+    font-weight: 600 !important;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--orange-bright) !important; color: var(--black) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(57,255,20,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,106,0,0.08) 0%, transparent 60%);
+  }
+
+  .hero-stripes {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 180px;
+    display: flex;
+    overflow: hidden;
+  }
+  .hero-stripes div {
+    flex: 1;
+    animation: stripeShimmer 3s ease-in-out infinite alternate;
+  }
+  .hero-stripes div:nth-child(odd) {
+    background: linear-gradient(to top, rgba(57,255,20,0.12), transparent);
+    animation-delay: 0.3s;
+  }
+  .hero-stripes div:nth-child(even) {
+    background: linear-gradient(to top, rgba(40,180,15,0.07), transparent);
+  }
+  @keyframes stripeShimmer {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(57,255,20,0.08);
+    border: 1px solid rgba(57,255,20,0.3);
+    padding: 6px 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 24px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  h1 {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  h1 .line1 { color: var(--white); }
+  h1 .line2 {
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(57,255,20,0.5), 0 0 60px rgba(57,255,20,0.2);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--gray);
+    margin: 24px 0 36px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--orange); }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--neon);
+    color: var(--black);
+    padding: 14px 32px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    box-shadow: 0 0 24px rgba(57,255,20,0.3);
+  }
+  .btn-primary:hover {
+    background: #4fff25;
+    box-shadow: 0 0 40px rgba(57,255,20,0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    padding: 12px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    background: var(--orange);
+    color: var(--black);
+  }
+
+  .hero-graphic {
+    position: absolute;
+    right: -20px;
+    bottom: 100px;
+    font-size: 18rem;
+    opacity: 0.06;
+    transform: scaleX(-1);
+    pointer-events: none;
+    filter: drop-shadow(0 0 40px rgba(57,255,20,0.3));
+    animation: floatMower 4s ease-in-out infinite;
+  }
+  @keyframes floatMower {
+    0%, 100% { transform: scaleX(-1) translateY(0px); }
+    50% { transform: scaleX(-1) translateY(-20px); }
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 2;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid rgba(57,255,20,0.2);
+    padding: 20px 28px;
+    text-align: center;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: border-color 0.3s;
+  }
+  .stat-box:hover { border-color: rgba(57,255,20,0.5); }
+  .stat-num {
+    font-family: 'Black Ops One', cursive;
+    font-size: 2.2rem;
+    color: var(--neon);
+    text-shadow: 0 0 16px rgba(57,255,20,0.5);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  /* SECTION COMMON */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Black Ops One', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.05;
+    color: var(--white);
+  }
+  h2 .neon { color: var(--neon); text-shadow: 0 0 20px rgba(57,255,20,0.4); }
+
+  .divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--neon), var(--orange), transparent);
+    opacity: 0.35;
+  }
+
+  /* SERVICES */
+  #services {
+    padding: 100px 40px;
+    background: var(--dark);
+  }
+  .services-header { text-align: center; margin-bottom: 60px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--card);
+    padding: 40px 32px;
+    border-top: 3px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--neon);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { border-top-color: var(--neon); transform: translateY(-4px); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+  .service-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .service-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.6; }
+  .service-price {
+    margin-top: 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--neon);
+  }
+  .service-price span { font-size: 0.8rem; color: var(--gray); font-weight: 400; }
+
+  /* ABOUT — FIXED */
+  #about {
+    padding: 100px 40px;
+    background: var(--black);
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+  .faith-box {
+    margin-top: 32px;
+    background: rgba(57,255,20,0.05);
+    border-left: 3px solid var(--neon);
+    padding: 20px 24px;
+  }
+  .faith-box p {
+    color: var(--white);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin: 0 !important;
+  }
+  .faith-box cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--neon);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* Replaced stacked cards with two clean side-by-side cards */
+  .about-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-card {
+    background: var(--card);
+    border: 1px solid rgba(57,255,20,0.2);
+    border-top: 3px solid var(--neon);
+    padding: 28px 32px;
+  }
+  .about-card.secondary {
+    border-top-color: var(--orange);
+    border-color: rgba(255,106,0,0.2);
+  }
+  .about-card h3 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.3rem;
+    color: var(--neon);
+    margin-bottom: 4px;
+  }
+  .about-card.secondary h3 { color: var(--orange); }
+  .about-card .card-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+  .about-card.secondary .card-sub { color: var(--neon); }
+  .about-card p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .values-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .value-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .value-dot {
+    width: 8px; height: 8px;
+    background: var(--neon);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    flex-shrink: 0;
+  }
+
+  /* WHY CHOOSE */
+  #why {
+    padding: 100px 40px;
+    background: var(--dark);
+  }
+  .why-inner { max-width: 1100px; margin: 0 auto; }
+  .why-header { margin-bottom: 60px; text-align: center; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .why-item {
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .why-item:hover {
+    border-color: rgba(255,106,0,0.3);
+    background: rgba(255,106,0,0.03);
+  }
+  .why-num {
+    font-family: 'Black Ops One', cursive;
+    font-size: 4rem;
+    color: rgba(57,255,20,0.08);
+    line-height: 1;
+    margin-bottom: -10px;
+  }
+  .why-item h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .why-item p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+  /* CTA / CONTACT */
+  #contact {
+    padding: 100px 40px;
+    background: var(--black);
+    text-align: center;
+  }
+  .cta-inner { max-width: 700px; margin: 0 auto; }
+  .cta-inner h2 { margin-bottom: 20px; }
+  .cta-inner p { color: var(--gray); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid rgba(57,255,20,0.2);
+    padding: 48px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--neon), var(--orange));
+  }
+  .contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--neon); }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(57,255,20,0.1);
+    border: 1px solid rgba(57,255,20,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .service-area { font-size: 0.85rem; color: var(--gray); margin-top: 8px; }
+
+  /* FOOTER */
+  footer {
+    background: #080808;
+    border-top: 1px solid rgba(57,255,20,0.1);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.2rem;
+    color: var(--neon);
+    text-shadow: 0 0 12px rgba(57,255,20,0.4);
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy { font-size: 0.8rem; color: var(--gray); text-align: center; }
+  .footer-verse {
+    font-size: 0.78rem;
+    color: rgba(57,255,20,0.5);
+    font-style: italic;
+    text-align: right;
+    max-width: 280px;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .stagger-children.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.05s; }
+  .stagger-children.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.15s; }
+  .stagger-children.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.25s; }
+  .stagger-children.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.35s; }
+  .stagger-children.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.45s; }
+  .stagger-children.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MAYDAY<span>.</span>MOWING</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripes">
+    <div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div>
+  </div>
+  <div class="hero-graphic">🌿</div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>✝</span> Faith · Hard Work · Excellence</div>
+    <h1>
+      <div class="line1">YOUR LAWN.</div>
+      <div class="line2">OUR MISSION.</div>
+    </h1>
+    <p class="hero-sub">Twin brothers, one goal — <strong>a lawn you're proud of.</strong> Reliable, affordable, and rooted in faith and hard work. Serving your neighborhood all season long.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-secondary">See Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Brothers</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Committed</div></div>
+    <div class="stat-box"><div class="stat-num">★★★★★</div><div class="stat-label">Service</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="services-header fade-up">
+      <div class="section-label">What We Offer</div>
+      <h2>Our <span class="neon">Services</span></h2>
+    </div>
+    <div class="services-grid stagger-children">
+      <div class="service-card">
+        <span class="service-icon">🌿</span>
+        <h3>Lawn Mowing</h3>
+        <p>Clean, consistent cuts that give your yard crisp lines and a well-manicured look every single time.</p>
+        <div class="service-price">Starting at $30 <span>/ cut</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">✂️</span>
+        <h3>Edging & Trimming</h3>
+        <p>Sharp edges along walkways, driveways, and borders that make your property stand out on the block.</p>
+        <div class="service-price">Starting at $15 <span>/ visit</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🍂</span>
+        <h3>Leaf Cleanup</h3>
+        <p>We rake, bag, and haul. Your yard cleared of leaves so your lawn can breathe again.</p>
+        <div class="service-price">Starting at $40 <span>/ yard</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌱</span>
+        <h3>Seasonal Cleanup</h3>
+        <p>Spring and fall cleanups to prep your lawn for the season ahead — hauling, clearing, and more.</p>
+        <div class="service-price">Contact Us <span>for quote</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📋</span>
+        <h3>Weekly Packages</h3>
+        <p>Recurring weekly or bi-weekly service plans with discounted rates for loyal neighbors.</p>
+        <div class="service-price">Ask About <span>packages</span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🤝</span>
+        <h3>Custom Jobs</h3>
+        <p>Have something specific in mind? We'll work with you to get your outdoor space exactly how you want it.</p>
+        <div class="service-price">Let's Talk <span>→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text fade-up">
+      <div class="section-label">Who We Are</div>
+      <h2>Two Brothers.<br>One <span class="neon">Purpose.</span></h2>
+      <p>We're twin brothers, 14 years old, and we started Mayday Mowing because we believe in earning what you work for. We go to a Christian school where we've been taught that real character shows in how you treat people — and how you do your job.</p>
+      <p>When we show up to your yard, we bring our best every time. Not because someone's watching, but because that's who we are.</p>
+      <div class="faith-box">
+        <p>"Whatever you do, work at it with all your heart, as working for the Lord."</p>
+        <cite>— Colossians 3:23</cite>
+      </div>
+    </div>
+    <div class="about-cards fade-up">
+      <div class="about-card">
+        <h3>Mayday Mowing</h3>
+        <div class="card-sub">Est. 2025 · Twin Brothers · Age 14</div>
+        <p>Local, hardworking, and rooted in faith. Your neighborhood's go-to lawn crew.</p>
+        <div class="values-list">
+          <div class="value-item"><span class="value-dot"></span>Integrity First</div>
+          <div class="value-item"><span class="value-dot"></span>Honest Pricing</div>
+          <div class="value-item"><span class="value-dot"></span>Reliable Every Time</div>
+          <div class="value-item"><span class="value-dot"></span>Quality You Can See</div>
+        </div>
+      </div>
+      <div class="about-card secondary">
+        <h3>The Mayday Promise</h3>
+        <div class="card-sub">Our Commitment to You</div>
+        <p>We show up on time. We do the job right. We respect your property like it's our own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY CHOOSE — "Insured" item removed, renumbered -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-header fade-up">
+      <div class="section-label">Why Choose Us</div>
+      <h2>Reasons to <span class="neon">Trust</span> Mayday</h2>
+    </div>
+    <div class="why-grid stagger-children">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <h3>Local & Dependable</h3>
+        <p>We live in the neighborhood. We're not going anywhere. You'll see us every week, rain or shine.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <h3>Honest Pricing</h3>
+        <p>No hidden fees, no surprises. We quote fair, we charge fair, and we're upfront about everything.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <h3>Character-Driven</h3>
+        <p>Our faith shapes how we work. We hold ourselves accountable to a higher standard — and you'll notice.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <h3>Support Young Entrepreneurs</h3>
+        <p>Hiring us means investing in local kids learning real-world skills — work ethic, finances, and service.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">05</div>
+        <h3>Easy to Reach</h3>
+        <p>Text or call — we respond fast. Scheduling is simple and we work around your timeline.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">06</div>
+        <h3>We Clean Up After</h3>
+        <p>Every job ends with a thorough cleanup. We leave your property cleaner than we found it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cta-inner">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2>Ready for a <span class="neon">Fresh Cut?</span></h2>
+      <p>Reach out for a free, no-pressure quote. We'll come take a look and give you a straight answer on price and scheduling.</p>
+    </div>
+    <div class="contact-card fade-up">
+      <div class="contact-methods">
+        <a href="tel:+13161234567" class="contact-item">
+          <div class="contact-icon">📱</div>
+          (316) 123-4567
+        </a>
+        <a href="sms:+13161234567" class="contact-item">
+          <div class="contact-icon">💬</div>
+          Text Us
+        </a>
+        <a href="mailto:hello@maydaymowing.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          Email Us
+        </a>
+      </div>
+      <p class="service-area">📍 Serving neighborhoods in Wichita, KS and surrounding areas</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MAYDAY<span>.</span>MOWING</div>
+  <div class="footer-copy">© 2025 Mayday Mowing · Twin Brothers · Wichita, KS</div>
+  <div class="footer-verse">"Work willingly at whatever you do, as though you were working for the Lord." — Col. 3:23</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up, .stagger-children').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
